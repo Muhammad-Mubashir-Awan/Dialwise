@@ -25,3 +25,6 @@ The first time you run the e2e tests, install the browser with `npx playwright i
 
 ## Keyboard
 `Ctrl/⌘ K` search and commands · `G` then `Q/F/L/T/I/S/P` to switch pages · `?` all shortcuts.
+
+## Portfolio demo
+Open `/demo` to explore the public, view-only workspace without signing in. It uses fictional sample records and does not read or write the owner's CRM database. The root URL opens the demo; the owner can still sign in at `/login`.

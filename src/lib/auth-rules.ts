@@ -29,7 +29,13 @@ export function canSignIn(attempt: SignInAttempt, allowedEmail: string | null | 
 }
 
 export function isPublicPath(pathname: string): boolean {
-  return pathname === "/login" || pathname === "/api/auth" || pathname.startsWith("/api/auth/");
+  return (
+    pathname === "/login" ||
+    pathname === "/demo" ||
+    pathname.startsWith("/demo/") ||
+    pathname === "/api/auth" ||
+    pathname.startsWith("/api/auth/")
+  );
 }
 
 /** A same-site path to return to after sign-in; anything else goes to the queue. */

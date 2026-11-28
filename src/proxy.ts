@@ -10,6 +10,7 @@ import { isAllowedEmail, isPublicPath, loginRedirectPath } from "@/lib/auth-rule
  */
 export async function proxy(req: NextRequest) {
   const { pathname, search, protocol } = req.nextUrl;
+  if (pathname === "/") return Response.redirect(new URL("/demo", req.nextUrl));
   const secret = process.env.AUTH_SECRET;
   // Auth.js names the cookie "__Secure-authjs.session-token" over https and "authjs.session-token" over http.
   const token = secret ? await getToken({ req, secret, secureCookie: protocol === "https:" }) : null;
