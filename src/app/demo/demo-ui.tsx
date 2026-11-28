@@ -36,7 +36,7 @@ function Panel({ title, href, children }: { title: string; href?: string; childr
   );
 }
 
-function Table({ rows }: { rows: typeof DEMO_LEADS }) {
+function Table({ rows }: { rows: readonly (typeof DEMO_LEADS)[number][] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
