@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ChartNoAxesColumn, Clock3, List, LockKeyhole, PhoneCall, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,6 @@ const links = [
 ];
 
 export function DemoShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   return (
     <div className="grid min-h-dvh grid-cols-1 bg-background md:grid-cols-[224px_minmax(0,1fr)]">
       <aside className="border-b bg-sidebar px-3 py-4 md:min-h-dvh md:border-r md:border-b-0">
@@ -25,22 +25,9 @@ export function DemoShell({ children }: { children: React.ReactNode }) {
           Dialwise <span className="text-xs font-normal text-muted-foreground">demo</span>
         </Link>
         <nav aria-label="Demo navigation" className="flex gap-1 overflow-x-auto md:flex-col">
-          {links.map(({ href, label, icon: Icon }) => {
-            const active = href === "/demo" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
-                  active && "bg-accent text-accent-foreground",
-                )}
-              >
-                <Icon aria-hidden="true" className="size-4" /> {label}
-              </Link>
-            );
-          })}
+          <Suspense fallback={<DemoNavLinks pathname={null} />}>
+            <CurrentDemoNavLinks />
+          </Suspense>
         </nav>
         <div className="mt-6 hidden rounded-lg border bg-card p-3 text-xs text-muted-foreground md:block">
           <p className="mb-1 flex items-center gap-1.5 font-medium text-foreground">
@@ -65,4 +52,29 @@ export function DemoShell({ children }: { children: React.ReactNode }) {
       </div>
     </div>
   );
+}
+
+function CurrentDemoNavLinks() {
+  return <DemoNavLinks pathname={usePathname()} />;
+}
+
+function DemoNavLinks({ pathname }: { pathname: string | null }) {
+  return links.map(({ href, label, icon: Icon }) => {
+    const active =
+      pathname !== null &&
+      (href === "/demo" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
+    return (
+      <Link
+        key={href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex h-9 shrink-0 items-center gap-2.5 rounded-md px-2 text-[13px] font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+          active && "bg-accent text-accent-foreground",
+        )}
+      >
+        <Icon aria-hidden="true" className="size-4" /> {label}
+      </Link>
+    );
+  });
 }
